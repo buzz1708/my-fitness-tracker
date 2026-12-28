@@ -66,12 +66,31 @@ function updateDiaryDate(){
     selectedDiaryDate === today()
       ? "Today's records"
       : "Records for " + selectedDiaryDate;
-  renderHome();
-}
+  function renderHome(){
+  let f=db.foods.filter(x=>x.date===selectedDiaryDate);
+  let w=db.workouts.filter(x=>x.date===selectedDiaryDate);
 
-$('diaryDate').addEventListener('change', e => {
-  if(e.target.value){
-    selectedDiaryDate = e.target.value;
+  let sum=k=>f.reduce((s,x)=>s+(x[k]||0),0);
+  let burn=w.reduce((s,x)=>s+x.burn,0);
+
+  $('kcal').textContent=Math.round(sum('kcal'));
+  $('protein').textContent=Math.round(sum('p'))+' g';
+  $('carbs').textContent=Math.round(sum('c'))+' g';
+  $('fat').textContent=Math.round(sum('f'))+' g';
+  $('burn').textContent=burn;
+  $('net').textContent=Math.round(sum('kcal')-burn);
+
+  $('kcalTarget').textContent='of '+db.settings.kcal+' kcal';
+  $('proteinTarget').textContent='of '+db.settings.protein+' g';
+
+  $('todayFoods').innerHTML=f.map(x=>
+    `<div class="item"><div><b>${x.name}</b><small>${x.qty} ${x.unit} • P ${x.p.toFixed(1)}g • C ${x.c.toFixed(1)}g • F ${x.f.toFixed(1)}g</small></div><b>${Math.round(x.kcal)} kcal</b></div>`
+  ).join('')||'No food logged yet.';
+
+  $('todayWorkouts').innerHTML=w.map(x=>
+    `<div class="item"><div><b>${x.name}</b><small>${x.duration} min • ${x.sets} sets × ${x.reps} reps</small></div><b>${x.burn} kcal</b></div>`
+  ).join('')||'No activity logged yet.';
+}
     updateDiaryDate();
   }
 });
