@@ -1,10 +1,11 @@
 
-const CACHE = 'my-fitness-v3.2-cache';
+const CACHE = 'my-fitness-v4.0-cache';
 
 const FILES = [
   './',
   './index.html',
   './data.js',
+  './v4.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png'
