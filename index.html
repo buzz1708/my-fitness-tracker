@@ -9,6 +9,15 @@
 <nav class="tabs"><button class="tab active" data-tab="home">Today</button><button class="tab" data-tab="food">Food</button><button class="tab" data-tab="gym">Gym & activity</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="settings">Settings</button></nav>
 <main>
 <section id="home">
+  <div class="panel">
+  <div class="sectionTitle">Daily Diary</div>
+  <div class="row">
+    <button class="secondary" id="prevDay">❮</button>
+    <input id="diaryDate" type="date">
+    <button class="secondary" id="nextDay">❯</button>
+  </div>
+  <p class="note" id="diaryDateLabel">Today's records</p>
+  </div>
 <div class="panel"><div class="sectionTitle">Today's nutrition</div><div class="grid"><div class="metric"><small>Calories eaten</small><b id="kcal">0</b><small id="kcalTarget">of 1900 kcal</small></div><div class="metric"><small>Protein</small><b id="protein">0 g</b><small id="proteinTarget">of 109 g</small></div><div class="metric"><small>Carbs</small><b id="carbs">0 g</b></div><div class="metric"><small>Fat</small><b id="fat">0 g</b></div><div class="metric"><small>Exercise calories</small><b id="burn">0</b></div><div class="metric"><small>Net calories</small><b id="net">0</b></div></div></div>
 <div class="panel"><div class="sectionTitle">Today's food</div><div id="todayFoods" class="list muted">No food logged yet.</div></div>
 <div class="panel"><div class="sectionTitle">Today's training</div><div id="todayWorkouts" class="list muted">No activity logged yet.</div></div>
