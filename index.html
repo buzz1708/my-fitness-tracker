@@ -58,6 +58,40 @@
 const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
 let db=JSON.parse(localStorage.getItem('myFitV3')||'{"foods":[],"workouts":[],"settings":{"weight":107.1,"kcal":1900,"protein":109}}');
 let chosenFood=null,chosenExercise=null;
+  let selectedDiaryDate = today();
+
+function updateDiaryDate(){
+  $('diaryDate').value = selectedDiaryDate;
+  $('diaryDateLabel').textContent =
+    selectedDiaryDate === today()
+      ? "Today's records"
+      : "Records for " + selectedDiaryDate;
+  renderHome();
+}
+
+$('diaryDate').addEventListener('change', e => {
+  if(e.target.value){
+    selectedDiaryDate = e.target.value;
+    updateDiaryDate();
+  }
+});
+
+$('prevDay').onclick = () => {
+  let d = new Date(selectedDiaryDate + 'T12:00:00');
+  d.setDate(d.getDate()-1);
+  selectedDiaryDate = d.toISOString().slice(0,10);
+  updateDiaryDate();
+};
+
+$('nextDay').onclick = () => {
+  let d = new Date(selectedDiaryDate + 'T12:00:00');
+  d.setDate(d.getDate()+1);
+  let next = d.toISOString().slice(0,10);
+  if(next <= today()){
+    selectedDiaryDate = next;
+    updateDiaryDate();
+  }
+};
 function save(){localStorage.setItem('myFitV3',JSON.stringify(db));renderHome();renderHistory()}
 function norm(s){return (s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
 function foodSearch(q){let n=norm(q);if(!n)return [];let terms=n.split(' ').filter(Boolean);return FOOD_DB.map((f,i)=>({f,i,score:[f.name,...f.aliases].map(norm).reduce((best,s)=>Math.max(best,terms.filter(t=>s.includes(t)).length),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,12)}
