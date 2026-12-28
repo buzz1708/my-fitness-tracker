@@ -1,146 +1,766 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><title>My Fitness Tracker v4</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>My Fitness Tracker v4</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
 :root{--bg:#0b1220;--panel:#121d2e;--panel2:#1b2940;--text:#eef4ff;--muted:#9eafc7;--accent:#69d5a5;--line:#2a3a52;--danger:#ff8d8d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}header{padding:20px 16px 12px;background:#101827;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}h1{font-size:21px;margin:0}header p{margin:4px 0;color:var(--muted);font-size:12px}.tabs{display:flex;gap:8px;overflow:auto;padding:12px 14px;position:sticky;top:68px;background:var(--bg);z-index:2}.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:22px;padding:9px 14px;white-space:nowrap}.tab.active{background:var(--accent);color:#082016;border-color:var(--accent);font-weight:700}main{padding:0 14px 40px;max-width:760px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:var(--panel2);border-radius:12px;padding:12px}.metric b{font-size:21px;display:block}.metric small,.muted{color:var(--muted)}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0c1626;color:var(--text);font:inherit}button{border:0;border-radius:10px;background:var(--accent);color:#082016;font-weight:700;padding:11px 14px;font:inherit;cursor:pointer}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#532a34;color:#ffe3e3}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.list{display:flex;flex-direction:column;gap:8px}.item{background:var(--panel2);border-radius:10px;padding:11px;display:flex;justify-content:space-between;gap:8px;align-items:center}.item small{display:block;color:var(--muted)}.hidden{display:none!important}.pill{font-size:11px;color:var(--accent)}.note{font-size:12px;color:var(--muted);line-height:1.5}.sectionTitle{font-size:17px;margin:4px 0 12px}.macro{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.right{text-align:right}.tiny{font-size:11px;color:var(--muted)}.searchResults{max-height:260px;overflow:auto;margin-top:8px}.footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
-</style></head><body>
-<header><h1>My Fitness Tracker <span class="pill">VERSION 4.0</span></h1><p>Food macros • Gym exercise library • Activity estimates • Progress</p></header>
-<nav class="tabs"><button class="tab active" data-tab="home">Today</button><button class="tab" data-tab="food">Food</button><button class="tab" data-tab="gym">Gym & activity</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="settings">Settings</button></nav>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px 16px 12px;background:#101827;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
+h1{font-size:21px;margin:0}
+header p{margin:4px 0;color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:12px 14px;position:sticky;top:68px;background:var(--bg);z-index:2}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:22px;padding:9px 14px;white-space:nowrap}
+.tab.active{background:var(--accent);color:#082016;border-color:var(--accent);font-weight:700}
+main{padding:0 14px 40px;max-width:760px;margin:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:var(--panel2);border-radius:12px;padding:12px}
+.metric b{font-size:21px;display:block}
+.metric small,.muted{color:var(--muted)}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0c1626;color:var(--text);font:inherit}
+button{border:0;border-radius:10px;background:var(--accent);color:#082016;font-weight:700;padding:11px 14px;font:inherit;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+button.danger{background:#532a34;color:#ffe3e3}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{background:var(--panel2);border-radius:10px;padding:11px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.item small{display:block;color:var(--muted)}
+.hidden{display:none!important}
+.pill{font-size:11px;color:var(--accent)}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.sectionTitle{font-size:17px;margin:4px 0 12px}
+.macro{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.right{text-align:right}
+.tiny{font-size:11px;color:var(--muted)}
+.searchResults{max-height:260px;overflow:auto;margin-top:8px}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>My Fitness Tracker <span class="pill">VERSION 4.0</span></h1>
+<p>Food macros • Gym exercise library • Activity estimates • Progress</p>
+</header>
+
+<nav class="tabs">
+<button class="tab active" data-tab="home">Today</button>
+<button class="tab" data-tab="food">Food</button>
+<button class="tab" data-tab="gym">Gym & activity</button>
+<button class="tab" data-tab="history">History</button>
+<button class="tab" data-tab="settings">Settings</button>
+</nav>
+
 <main>
+
 <section id="home">
-  <div class="panel">
-  <div class="sectionTitle">Daily Diary</div>
-  <div class="row">
-    <button class="secondary" id="prevDay">❮</button>
-    <input id="diaryDate" type="date">
-    <button class="secondary" id="nextDay">❯</button>
-  </div>
-  <p class="note" id="diaryDateLabel">Today's records</p>
-  </div>
-<div class="panel"><div class="sectionTitle">Today's nutrition</div><div class="grid"><div class="metric"><small>Calories eaten</small><b id="kcal">0</b><small id="kcalTarget">of 1900 kcal</small></div><div class="metric"><small>Protein</small><b id="protein">0 g</b><small id="proteinTarget">of 109 g</small></div><div class="metric"><small>Carbs</small><b id="carbs">0 g</b></div><div class="metric"><small>Fat</small><b id="fat">0 g</b></div><div class="metric"><small>Exercise calories</small><b id="burn">0</b></div><div class="metric"><small>Net calories</small><b id="net">0</b></div></div></div>
-<div class="panel"><div class="sectionTitle">Today's food</div><div id="todayFoods" class="list muted">No food logged yet.</div></div>
-<div class="panel"><div class="sectionTitle">Today's training</div><div id="todayWorkouts" class="list muted">No activity logged yet.</div></div>
+
+<div class="panel">
+<div class="sectionTitle">Daily Diary</div>
+<div class="row">
+<button class="secondary" id="prevDay">❮</button>
+<input id="diaryDate" type="date">
+<button class="secondary" id="nextDay">❯</button>
+</div>
+<p class="note" id="diaryDateLabel">Today's records</p>
+</div>
+
+<div class="panel">
+<div class="sectionTitle">Today's nutrition</div>
+<div class="grid">
+<div class="metric"><small>Calories eaten</small><b id="kcal">0</b><small id="kcalTarget">of 1900 kcal</small></div>
+<div class="metric"><small>Protein</small><b id="protein">0 g</b><small id="proteinTarget">of 109 g</small></div>
+<div class="metric"><small>Carbs</small><b id="carbs">0 g</b></div>
+<div class="metric"><small>Fat</small><b id="fat">0 g</b></div>
+<div class="metric"><small>Exercise calories</small><b id="burn">0</b></div>
+<div class="metric"><small>Net calories</small><b id="net">0</b></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="sectionTitle">Today's food</div>
+<div id="todayFoods" class="list muted">No food logged yet.</div>
+</div>
+
+<div class="panel">
+<div class="sectionTitle">Today's training</div>
+<div id="todayWorkouts" class="list muted">No activity logged yet.</div>
+</div>
+
 </section>
+
 <section id="food" class="hidden">
-<div class="panel"><div class="sectionTitle">Add food by name and quantity</div>
-<label>Food name (type naturally)</label><input id="foodSearch" placeholder="e.g. 2 boiled eggs, cooked rice, chicken curry">
+
+<div class="panel">
+<div class="sectionTitle">Add food by name and quantity</div>
+
+<label>Food name (type naturally)</label>
+<input id="foodSearch" placeholder="e.g. 2 boiled eggs, cooked rice, chicken curry">
+
 <div id="foodResults" class="searchResults list"></div>
+
 <div id="foodEntry" class="hidden">
-<label>Selected food</label><div id="selectedFood" class="item"></div>
-<label>Quantity in grams/ml (or number of serving units)</label><input id="foodQty" type="number" min="0.1" step="0.1" value="100">
-<div class="row"><button id="addFood">Add to today's food</button><button class="secondary" id="cancelFood">Cancel</button></div>
+<label>Selected food</label>
+<div id="selectedFood" class="item"></div>
+
+<label>Quantity in grams/ml (or number of serving units)</label>
+<input id="foodQty" type="number" min="0.1" step="0.1" value="100">
+
+<div class="row">
+<button id="addFood">Add to selected day</button>
+<button class="secondary" id="cancelFood">Cancel</button>
+</div>
+
 <p class="note">Values are estimates per listed serving or 100 g/ml. For packaged foods, use the label when available. Search supports food names and common aliases; it does not require an internet AI service.</p>
-</div></div>
-<div class="panel"><div class="sectionTitle">Food database</div><p class="note"><span id="foodCount"></span> food entries. Search by food name, common alias, or dish.</p><input id="foodBrowse" placeholder="Search food database"></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="sectionTitle">Food database</div>
+<p class="note"><span id="foodCount"></span> food entries. Search by food name, common alias, or dish.</p>
+<input id="foodBrowse" placeholder="Search food database">
+</div>
+
 </section>
+
 <section id="gym" class="hidden">
-<div class="panel"><div class="sectionTitle">Log gym exercise or activity</div>
-<label>Search exercise library</label><input id="exerciseSearch" placeholder="e.g. incline dumbbell press, leg press, treadmill">
+
+<div class="panel">
+<div class="sectionTitle">Log gym exercise or activity</div>
+
+<label>Search exercise library</label>
+<input id="exerciseSearch" placeholder="e.g. incline dumbbell press, leg press, treadmill">
+
 <div id="exerciseResults" class="searchResults list"></div>
+
 <div id="exerciseEntry" class="hidden">
 <div id="selectedExercise" class="item"></div>
-<div class="grid"><div><label>Duration (minutes)</label><input id="duration" type="number" min="1" value="30"></div><div><label>Body weight (kg)</label><input id="bodyWeight" type="number" min="1" step=".1" value="107.1"></div></div>
-<div class="grid"><div><label>Sets</label><input id="sets" type="number" min="0" value="3"></div><div><label>Reps per set</label><input id="reps" type="number" min="0" value="10"></div></div>
-<label>Weight lifted (kg, optional)</label><input id="liftWeight" type="number" min="0" step=".5" placeholder="e.g. 40">
-<label>Effort</label><select id="effort"><option value="0.85">Light / lots of rest</option><option value="1" selected>Moderate</option><option value="1.15">Vigorous / short rests</option></select>
-<div class="row"><button id="addExercise">Save workout</button><button class="secondary" id="cancelExercise">Cancel</button></div>
+
+<div class="grid">
+<div>
+<label>Duration (minutes)</label>
+<input id="duration" type="number" min="1" value="30">
+</div>
+<div>
+<label>Body weight (kg)</label>
+<input id="bodyWeight" type="number" min="1" step=".1" value="107.1">
+</div>
+</div>
+
+<div class="grid">
+<div>
+<label>Sets</label>
+<input id="sets" type="number" min="0" value="3">
+</div>
+<div>
+<label>Reps per set</label>
+<input id="reps" type="number" min="0" value="10">
+</div>
+</div>
+
+<label>Weight lifted (kg, optional)</label>
+<input id="liftWeight" type="number" min="0" step=".5" placeholder="e.g. 40">
+
+<label>Effort</label>
+<select id="effort">
+<option value="0.85">Light / lots of rest</option>
+<option value="1" selected>Moderate</option>
+<option value="1.15">Vigorous / short rests</option>
+</select>
+
+<div class="row">
+<button id="addExercise">Save workout</button>
+<button class="secondary" id="cancelExercise">Cancel</button>
+</div>
+
 <p class="note" id="burnPreview"></p>
-</div></div>
-<div class="panel"><div class="sectionTitle">Exercise library</div><div class="macro"><span id="exerciseCount"></span><span>Search by muscle, exercise or equipment</span></div><select id="groupFilter"><option value="">All muscle groups / activities</option></select><input id="exerciseBrowse" placeholder="Filter exercise list"><div id="exerciseBrowseResults" class="list" style="margin-top:10px"></div></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="sectionTitle">Exercise library</div>
+<div class="macro">
+<span id="exerciseCount"></span>
+<span>Search by muscle, exercise or equipment</span>
+</div>
+<select id="groupFilter">
+<option value="">All muscle groups / activities</option>
+</select>
+<input id="exerciseBrowse" placeholder="Filter exercise list">
+<div id="exerciseBrowseResults" class="list" style="margin-top:10px"></div>
+</div>
+
 </section>
-<section id="history" class="hidden"><div class="panel"><div class="sectionTitle">Recent records</div><div id="historyList" class="list"></div><div class="row" style="margin-top:12px"><button class="secondary" id="export">Export backup</button><button class="secondary" id="importBtn">Import backup</button><input id="importFile" type="file" accept="application/json" class="hidden"></div></div></section>
-<section id="settings" class="hidden"><div class="panel"><div class="sectionTitle">Profile and targets</div><label>Current body weight (kg)</label><input id="settingWeight" type="number" step=".1" value="107.1"><label>Daily calorie target</label><input id="settingKcal" type="number" value="1900"><label>Daily protein target (g)</label><input id="settingProtein" type="number" value="109"><button id="saveSettings" style="margin-top:12px">Save settings</button></div>
-<div class="panel"><div class="sectionTitle">Data and accuracy</div><p class="note">Your entries are saved on this device in this browser. Export a backup before clearing browser data or changing phones. Exercise calorie burn is an estimate using MET × body weight × time; it is not a precise measurement. For resistance training, the estimate applies to the whole session, including rest, rather than adding calories for every rep or kilogram lifted.</p><button class="danger" id="clearData">Clear all app data</button></div></section>
+
+<section id="history" class="hidden">
+<div class="panel">
+<div class="sectionTitle">Recent records</div>
+<div id="historyList" class="list"></div>
+<div class="row" style="margin-top:12px">
+<button class="secondary" id="export">Export backup</button>
+<button class="secondary" id="importBtn">Import backup</button>
+<input id="importFile" type="file" accept="application/json" class="hidden">
+</div>
+</div>
+</section>
+
+<section id="settings" class="hidden">
+
+<div class="panel">
+<div class="sectionTitle">Profile and targets</div>
+
+<label>Current body weight (kg)</label>
+<input id="settingWeight" type="number" step=".1" value="107.1">
+
+<label>Daily calorie target</label>
+<input id="settingKcal" type="number" value="1900">
+
+<label>Daily protein target (g)</label>
+<input id="settingProtein" type="number" value="109">
+
+<button id="saveSettings" style="margin-top:12px">Save settings</button>
+</div>
+
+<div class="panel">
+<div class="sectionTitle">Data and accuracy</div>
+<p class="note">Your entries are saved on this device in this browser. Export a backup before clearing browser data or changing phones. Exercise calorie burn is an estimate using MET × body weight × time; it is not a precise measurement. For resistance training, the estimate applies to the whole session, including rest, rather than adding calories for every rep or kilogram lifted.</p>
+<button class="danger" id="clearData">Clear all app data</button>
+</div>
+
+</section>
+
 <div class="footer">Offline-first personal tracker • Food and exercise values are estimates, not medical measurements.</div>
+
 </main>
-<script src="data.js"></script><script>
-const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
-let db=JSON.parse(localStorage.getItem('myFitV3')||'{"foods":[],"workouts":[],"settings":{"weight":107.1,"kcal":1900,"protein":109}}');
-let chosenFood=null,chosenExercise=null;
-  let selectedDiaryDate = today();
+
+<script src="data.js"></script>
+
+<script>
+
+'use strict';
+
+const $ = id => document.getElementById(id);
+const today = () => new Date().toISOString().slice(0,10);
+const STORAGE_KEY = 'myFitV3';
+
+function readDatabase(){
+try{
+const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+return {
+foods:Array.isArray(saved.foods) ? saved.foods : [],
+workouts:Array.isArray(saved.workouts) ? saved.workouts : [],
+settings:{
+weight:saved.settings?.weight ?? 107.1,
+kcal:saved.settings?.kcal ?? 1900,
+protein:saved.settings?.protein ?? 109
+}
+};
+
+}catch(error){
+alert('Could not read saved data. Please check your backup.');
+return {
+foods:[],
+workouts:[],
+settings:{weight:107.1,kcal:1900,protein:109}
+};
+}
+}
+
+let db = readDatabase();
+let chosenFood = null;
+let chosenExercise = null;
+let selectedDiaryDate = today();
+
+
+// DATE SELECTOR
 
 function updateDiaryDate(){
-  $('diaryDate').value = selectedDiaryDate;
-  $('diaryDateLabel').textContent =
-    selectedDiaryDate === today()
-      ? "Today's records"
-      : "Records for " + selectedDiaryDate;
-  function renderHome(){
-  let f=db.foods.filter(x=>x.date===selectedDiaryDate);
-  let w=db.workouts.filter(x=>x.date===selectedDiaryDate);
+$('diaryDate').max = today();
+$('diaryDate').value = selectedDiaryDate;
 
-  let sum=k=>f.reduce((s,x)=>s+(x[k]||0),0);
-  let burn=w.reduce((s,x)=>s+x.burn,0);
+$('diaryDateLabel').textContent =
+selectedDiaryDate === today()
+? "Today's records"
+: "Records for " + selectedDiaryDate;
 
-  $('kcal').textContent=Math.round(sum('kcal'));
-  $('protein').textContent=Math.round(sum('p'))+' g';
-  $('carbs').textContent=Math.round(sum('c'))+' g';
-  $('fat').textContent=Math.round(sum('f'))+' g';
-  $('burn').textContent=burn;
-  $('net').textContent=Math.round(sum('kcal')-burn);
-
-  $('kcalTarget').textContent='of '+db.settings.kcal+' kcal';
-  $('proteinTarget').textContent='of '+db.settings.protein+' g';
-
-  $('todayFoods').innerHTML=f.map(x=>
-    `<div class="item"><div><b>${x.name}</b><small>${x.qty} ${x.unit} • P ${x.p.toFixed(1)}g • C ${x.c.toFixed(1)}g • F ${x.f.toFixed(1)}g</small></div><b>${Math.round(x.kcal)} kcal</b></div>`
-  ).join('')||'No food logged yet.';
-
-  $('todayWorkouts').innerHTML=w.map(x=>
-    `<div class="item"><div><b>${x.name}</b><small>${x.duration} min • ${x.sets} sets × ${x.reps} reps</small></div><b>${x.burn} kcal</b></div>`
-  ).join('')||'No activity logged yet.';
+renderHome();
 }
-    updateDiaryDate();
-  }
+
+$('diaryDate').addEventListener('change',e=>{
+if(!e.target.value) return;
+
+if(e.target.value > today()){
+alert('Future dates cannot be selected.');
+e.target.value = selectedDiaryDate;
+return;
+}
+
+selectedDiaryDate = e.target.value;
+updateDiaryDate();
 });
 
-$('prevDay').onclick = () => {
-  let d = new Date(selectedDiaryDate + 'T12:00:00');
-  d.setDate(d.getDate()-1);
-  selectedDiaryDate = d.toISOString().slice(0,10);
-  updateDiaryDate();
+$('prevDay').onclick = ()=>{
+let d = new Date(selectedDiaryDate + 'T12:00:00');
+d.setDate(d.getDate()-1);
+selectedDiaryDate = d.toISOString().slice(0,10);
+updateDiaryDate();
 };
 
-$('nextDay').onclick = () => {
-  let d = new Date(selectedDiaryDate + 'T12:00:00');
-  d.setDate(d.getDate()+1);
-  let next = d.toISOString().slice(0,10);
-  if(next <= today()){
-    selectedDiaryDate = next;
-    updateDiaryDate();
-  }
+$('nextDay').onclick = ()=>{
+let d = new Date(selectedDiaryDate + 'T12:00:00');
+d.setDate(d.getDate()+1);
+let next = d.toISOString().slice(0,10);
+
+if(next <= today()){
+selectedDiaryDate = next;
+updateDiaryDate();
+}
 };
-function save(){localStorage.setItem('myFitV3',JSON.stringify(db));renderHome();renderHistory()}
-function norm(s){return (s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
-function foodSearch(q){let n=norm(q);if(!n)return [];let terms=n.split(' ').filter(Boolean);return FOOD_DB.map((f,i)=>({f,i,score:[f.name,...f.aliases].map(norm).reduce((best,s)=>Math.max(best,terms.filter(t=>s.includes(t)).length),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,12)}
-function renderFoodResults(q){let results=foodSearch(q);$('foodResults').innerHTML=results.map(x=>`<div class="item"><div><b>${x.f.name}</b><small>${x.f.serving} • ${x.f.kcal} kcal • P ${x.f.p}g C ${x.f.c}g F ${x.f.f}g</small></div><button data-food="${x.i}">Select</button></div>`).join('')||'<p class="note">No match. Try a simpler name or add a custom food using a database match.</p>';document.querySelectorAll('[data-food]').forEach(b=>b.onclick=()=>selectFood(+b.dataset.food))}
-function selectFood(i){chosenFood=FOOD_DB[i];$('selectedFood').innerHTML=`<b>${chosenFood.name}</b><small>${chosenFood.serving} • ${chosenFood.kcal} kcal per reference serving</small>`;$('foodEntry').classList.remove('hidden');$('foodQty').value=100;$('foodQty').placeholder=chosenFood.serving}
-$('foodSearch').addEventListener('input',e=>renderFoodResults(e.target.value));$('foodBrowse').addEventListener('input',e=>renderFoodResults(e.target.value));
-$('cancelFood').onclick=()=>$('foodEntry').classList.add('hidden');
-$('addFood').onclick=()=>{if(!chosenFood)return;let qty=+$('foodQty').value;if(!(qty>0))return alert('Enter a quantity greater than zero.');let factor=qty/chosenFood.base;db.foods.push({date:today(),name:chosenFood.name,qty,unit:chosenFood.unit,kcal:chosenFood.kcal*factor,p:chosenFood.p*factor,c:chosenFood.c*factor,f:chosenFood.f*factor,fibre:chosenFood.fibre*factor});$('foodEntry').classList.add('hidden');$('foodSearch').value='';$('foodResults').innerHTML='';chosenFood=null;save();alert('Food added.')};
-function exerciseMatches(q,group=''){let n=norm(q);return EXERCISE_DB.map((e,i)=>({e,i})).filter(x=>(!group||x.e.group===group)&&(!n||norm(x.e.name+' '+x.e.group+' '+x.e.type).includes(n))).slice(0,80)}
-function showExerciseResults(q){let a=exerciseMatches(q);$('exerciseResults').innerHTML=a.slice(0,20).map(x=>`<div class="item"><div><b>${x.e.name}</b><small>${x.e.group} • ${x.e.type} • ${x.e.met} MET</small></div><button data-ex="${x.i}">Select</button></div>`).join('')||'<p class="note">No matching exercise found.</p>';document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>selectExercise(+b.dataset.ex))}
-function selectExercise(i){chosenExercise=EXERCISE_DB[i];$('selectedExercise').innerHTML=`<b>${chosenExercise.name}</b><small>${chosenExercise.group} • ${chosenExercise.met} MET estimate</small>`;$('exerciseEntry').classList.remove('hidden');$('bodyWeight').value=db.settings.weight;previewBurn()}
-$('exerciseSearch').addEventListener('input',e=>showExerciseResults(e.target.value));$('cancelExercise').onclick=()=>$('exerciseEntry').classList.add('hidden');
-function burnEstimate(){let min=+$('duration').value||0,kg=+$('bodyWeight').value||db.settings.weight,eff=+$('effort').value||1;return Math.round(chosenExercise.met*3.5*kg/200*min*eff)}
-function previewBurn(){if(chosenExercise)$('burnPreview').textContent='Estimated session burn: '+burnEstimate()+' kcal. This is an approximate MET-based estimate.'}
-['duration','bodyWeight','effort'].forEach(id=>$(id).addEventListener('input',previewBurn));
-$('addExercise').onclick=()=>{if(!chosenExercise)return;let duration=+$('duration').value,weight=+$('bodyWeight').value;if(!(duration>0&&weight>0))return alert('Enter valid duration and body weight.');db.workouts.push({date:today(),name:chosenExercise.name,group:chosenExercise.group,type:chosenExercise.type,met:chosenExercise.met,duration,weight,burn:burnEstimate(),sets:+$('sets').value||0,reps:+$('reps').value||0,lift:+$('liftWeight').value||0});$('exerciseEntry').classList.add('hidden');$('exerciseSearch').value='';$('exerciseResults').innerHTML='';chosenExercise=null;save();alert('Workout saved.')};
-function renderHome(){let f=db.foods.filter(x=>x.date===today()),w=db.workouts.filter(x=>x.date===today());let sum=k=>f.reduce((s,x)=>s+(x[k]||0),0),burn=w.reduce((s,x)=>s+x.burn,0);$('kcal').textContent=Math.round(sum('kcal'));$('protein').textContent=Math.round(sum('p'))+' g';$('carbs').textContent=Math.round(sum('c'))+' g';$('fat').textContent=Math.round(sum('f'))+' g';$('burn').textContent=burn;$('net').textContent=Math.round(sum('kcal')-burn);$('kcalTarget').textContent='of '+db.settings.kcal+' kcal';$('proteinTarget').textContent='of '+db.settings.protein+' g';$('todayFoods').innerHTML=f.map(x=>`<div class="item"><div><b>${x.name}</b><small>${x.qty} ${x.unit} • P ${x.p.toFixed(1)}g • C ${x.c.toFixed(1)}g • F ${x.f.toFixed(1)}g</small></div><b>${Math.round(x.kcal)} kcal</b></div>`).join('')||'No food logged yet.';$('todayWorkouts').innerHTML=w.map(x=>`<div class="item"><div><b>${x.name}</b><small>${x.duration} min • ${x.sets} sets × ${x.reps} reps</small></div><b>${x.burn} kcal</b></div>`).join('')||'No activity logged yet.'}
-function renderHistory(){let all=[...db.foods.map(x=>({...x,kind:'Food'})),...db.workouts.map(x=>({...x,kind:'Exercise'}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,100);$('historyList').innerHTML=all.map(x=>`<div class="item"><div><b>${x.name}</b><small>${x.date} • ${x.kind}</small></div><b>${x.kind==='Food'?Math.round(x.kcal)+' kcal':x.burn+' kcal burned'}</b></div>`).join('')||'No records yet.'}
-function renderLibrary(){ $('foodCount').textContent=FOOD_DB.length+' foods';$('exerciseCount').textContent=EXERCISE_DB.length+' exercises';let groups=[...new Set(EXERCISE_DB.map(x=>x.group))];$('groupFilter').innerHTML='<option value="">All muscle groups / activities</option>'+groups.map(g=>`<option>${g}</option>`).join('');renderExerciseBrowse()}
-function renderExerciseBrowse(){let a=exerciseMatches($('exerciseBrowse').value,$('groupFilter').value);$('exerciseBrowseResults').innerHTML=a.slice(0,70).map(x=>`<div class="item"><div><b>${x.e.name}</b><small>${x.e.group} • ${x.e.met} MET</small></div><button class="secondary" data-browse-ex="${x.i}">Log</button></div>`).join('')||'<p class="note">No exercises found.</p>';document.querySelectorAll('[data-browse-ex]').forEach(b=>b.onclick=()=>{document.querySelector('[data-tab="gym"]').click();selectExercise(+b.dataset.browseEx)})}
-$('exerciseBrowse').oninput=renderExerciseBrowse;$('groupFilter').onchange=renderExerciseBrowse;
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['home','food','gym','history','settings'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='gym')renderExerciseBrowse()});
-$('saveSettings').onclick=()=>{db.settings.weight=+$('settingWeight').value||db.settings.weight;db.settings.kcal=+$('settingKcal').value||1900;db.settings.protein=+$('settingProtein').value||109;save();alert('Settings saved.')};
-$('export').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-fitness-v3-backup.json';a.click();URL.revokeObjectURL(a.href)};
-$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x.foods||!x.workouts||!x.settings)throw Error();db=x;save();alert('Backup restored.')}catch(err){alert('Invalid backup file.')}};
-$('clearData').onclick=()=>{if(confirm('Delete all food, workout and settings data from this device?')){localStorage.removeItem('myFitV3');location.reload()}};
-$('settingWeight').value=db.settings.weight;$('settingKcal').value=db.settings.kcal;$('settingProtein').value=db.settings.protein;
-renderLibrary();renderHome();renderHistory();
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script>
-<script src="./v4.js"></script>
-</body>
-</html>
+
+
+// SAVE DATABASE
+
+function save(){
+localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
+renderHome();
+renderHistory();
+}
+
+
+// SEARCH NORMALIZATION
+
+function norm(s){
+return (s||'').toLowerCase()
+.replace(/[^a-z0-9 ]/g,' ')
+.replace(/\s+/g,' ')
+.trim();
+}
+
+
+// FOOD SEARCH
+
+function foodSearch(q){
+let n = norm(q);
+if(!n) return [];
+
+let terms = n.split(' ').filter(Boolean);
+
+return FOOD_DB.map((f,i)=>({
+f,
+i,
+score:[f.name,...f.aliases].map(norm).reduce(
+(best,s)=>Math.max(best,terms.filter(t=>s.includes(t)).length),0
+)
+}))
+.filter(x=>x.score>0)
+.sort((a,b)=>b.score-a.score)
+.slice(0,12);
+}
+
+function renderFoodResults(q){
+let results = foodSearch(q);
+
+$('foodResults').innerHTML = results.map(x=>`
+<div class="item">
+<div>
+<b>${x.f.name}</b>
+<small>${x.f.serving} • ${x.f.kcal} kcal • P ${x.f.p}g C ${x.f.c}g F ${x.f.f}g</small>
+</div>
+<button data-food="${x.i}">Select</button>
+</div>
+`).join('') || '<p class="note">No match. Try a simpler name or add a custom food using a database match.</p>';
+
+document.querySelectorAll('[data-food]').forEach(b=>{
+b.onclick = ()=>selectFood(+b.dataset.food);
+});
+}
+
+function selectFood(i){
+chosenFood = FOOD_DB[i];
+
+$('selectedFood').innerHTML = `
+<b>${chosenFood.name}</b>
+<small>${chosenFood.serving} • ${chosenFood.kcal} kcal per reference serving</small>
+`;
+
+$('foodEntry').classList.remove('hidden');
+$('foodQty').value = 100;
+$('foodQty').placeholder = chosenFood.serving;
+}
+
+$('foodSearch').addEventListener('input',e=>renderFoodResults(e.target.value));
+$('foodBrowse').addEventListener('input',e=>renderFoodResults(e.target.value));
+
+$('cancelFood').onclick = ()=>{
+$('foodEntry').classList.add('hidden');
+chosenFood = null;
+};
+
+
+// ADD FOOD TO SELECTED DATE
+
+$('addFood').onclick = ()=>{
+if(!chosenFood) return;
+
+let qty = +$('foodQty').value;
+
+if(!(qty>0)) return alert('Enter a quantity greater than zero.');
+
+let factor = qty/chosenFood.base;
+
+db.foods.push({
+date:selectedDiaryDate,
+name:chosenFood.name,
+qty,
+unit:chosenFood.unit,
+kcal:chosenFood.kcal*factor,
+p:chosenFood.p*factor,
+c:chosenFood.c*factor,
+f:chosenFood.f*factor,
+fibre:chosenFood.fibre*factor
+});
+
+$('foodEntry').classList.add('hidden');
+$('foodSearch').value = '';
+$('foodResults').innerHTML = '';
+chosenFood = null;
+
+save();
+alert('Food added to selected date.');
+};
+
+
+// EXERCISE SEARCH
+
+function exerciseMatches(q,group=''){
+let n = norm(q);
+
+return EXERCISE_DB.map((e,i)=>({e,i}))
+.filter(x=>
+(!group || x.e.group===group) &&
+(!n || norm(x.e.name+' '+x.e.group+' '+x.e.type).includes(n))
+)
+.slice(0,80);
+}
+
+function showExerciseResults(q){
+let a = exerciseMatches(q);
+
+$('exerciseResults').innerHTML = a.slice(0,20).map(x=>`
+<div class="item">
+<div>
+<b>${x.e.name}</b>
+<small>${x.e.group} • ${x.e.type} • ${x.e.met} MET</small>
+</div>
+<button data-ex="${x.i}">Select</button>
+</div>
+`).join('') || '<p class="note">No matching exercise found.</p>';
+
+document.querySelectorAll('[data-ex]').forEach(b=>{
+b.onclick = ()=>selectExercise(+b.dataset.ex);
+});
+}
+
+function selectExercise(i){
+chosenExercise = EXERCISE_DB[i];
+
+$('selectedExercise').innerHTML = `
+<b>${chosenExercise.name}</b>
+<small>${chosenExercise.group} • ${chosenExercise.met} MET estimate</small>
+`;
+
+$('exerciseEntry').classList.remove('hidden');
+$('bodyWeight').value = db.settings.weight;
+previewBurn();
+}
+
+$('exerciseSearch').addEventListener('input',e=>showExerciseResults(e.target.value));
+
+$('cancelExercise').onclick = ()=>{
+$('exerciseEntry').classList.add('hidden');
+chosenExercise = null;
+};
+
+
+// CALORIE BURN ESTIMATE
+
+function burnEstimate(){
+if(!chosenExercise) return 0;
+
+let min = +$('duration').value || 0;
+let kg = +$('bodyWeight').value || db.settings.weight;
+let eff = +$('effort').value || 1;
+
+return Math.round(chosenExercise.met*3.5*kg/200*min*eff);
+}
+
+function previewBurn(){
+if(chosenExercise){
+$('burnPreview').textContent =
+'Estimated session burn: '+burnEstimate()+
+' kcal. This is an approximate MET-based estimate.';
+}
+}
+
+['duration','bodyWeight','effort'].forEach(id=>{
+$(id).addEventListener('input',previewBurn);
+});
+
+
+// SAVE WORKOUT TO SELECTED DATE
+
+$('addExercise').onclick = ()=>{
+if(!chosenExercise) return;
+
+let duration = +$('duration').value;
+let weight = +$('bodyWeight').value;
+
+if(!(duration>0 && weight>0)){
+return alert('Enter valid duration and body weight.');
+}
+
+db.workouts.push({
+date:selectedDiaryDate,
+name:chosenExercise.name,
+group:chosenExercise.group,
+type:chosenExercise.type,
+met:chosenExercise.met,
+duration,
+weight,
+burn:burnEstimate(),
+sets:+$('sets').value||0,
+reps:+$('reps').value||0,
+lift:+$('liftWeight').value||0
+});
+
+$('exerciseEntry').classList.add('hidden');
+$('exerciseSearch').value = '';
+$('exerciseResults').innerHTML = '';
+chosenExercise = null;
+
+save();
+alert('Workout saved to selected date.');
+};
+
+
+// HOME DASHBOARD
+
+function renderHome(){
+
+let f = db.foods.filter(x=>x.date===selectedDiaryDate);
+let w = db.workouts.filter(x=>x.date===selectedDiaryDate);
+
+let sum = k=>f.reduce((s,x)=>s+(x[k]||0),0);
+let burn = w.reduce((s,x)=>s+(x.burn||0),0);
+
+$('kcal').textContent = Math.round(sum('kcal'));
+$('protein').textContent = Math.round(sum('p'))+' g';
+$('carbs').textContent = Math.round(sum('c'))+' g';
+$('fat').textContent = Math.round(sum('f'))+' g';
+
+$('burn').textContent = burn;
+$('net').textContent = Math.round(sum('kcal')-burn);
+
+$('kcalTarget').textContent = 'of '+db.settings.kcal+' kcal';
+$('proteinTarget').textContent = 'of '+db.settings.protein+' g';
+
+$('todayFoods').innerHTML = f.map(x=>`
+<div class="item">
+<div>
+<b>${x.name}</b>
+<small>${x.qty} ${x.unit} • P ${x.p.toFixed(1)}g • C ${x.c.toFixed(1)}g • F ${x.f.toFixed(1)}g</small>
+</div>
+<b>${Math.round(x.kcal)} kcal</b>
+</div>
+`).join('') || 'No food logged yet.';
+
+$('todayWorkouts').innerHTML = w.map(x=>`
+<div class="item">
+<div>
+<b>${x.name}</b>
+<small>${x.duration} min • ${x.sets} sets × ${x.reps} reps</small>
+</div>
+<b>${x.burn} kcal</b>
+</div>
+`).join('') || 'No activity logged yet.';
+}
+
+
+// HISTORY
+
+function renderHistory(){
+
+let all = [
+...db.foods.map(x=>({...x,kind:'Food'})),
+...db.workouts.map(x=>({...x,kind:'Exercise'}))
+]
+.sort((a,b)=>b.date.localeCompare(a.date))
+.slice(0,100);
+
+$('historyList').innerHTML = all.map(x=>`
+<div class="item">
+<div>
+<b>${x.name}</b>
+<small>${x.date} • ${x.kind}</small>
+</div>
+<b>${x.kind==='Food'?Math.round(x.kcal)+' kcal':x.burn+' kcal burned'}</b>
+</div>
+`).join('') || 'No records yet.';
+}
+
+
+// FOOD AND EXERCISE LIBRARY
+
+function renderLibrary(){
+
+$('foodCount').textContent = FOOD_DB.length+' foods';
+$('exerciseCount').textContent = EXERCISE_DB.length+' exercises';
+
+let groups = [...new Set(EXERCISE_DB.map(x=>x.group))];
+
+$('groupFilter').innerHTML =
+'<option value="">All muscle groups / activities</option>'+
+groups.map(g=>`<option>${g}</option>`).join('');
+
+renderExerciseBrowse();
+}
+
+function renderExerciseBrowse(){
+
+let a = exerciseMatches(
+$('exerciseBrowse').value,
+$('groupFilter').value
+);
+
+$('exerciseBrowseResults').innerHTML = a.slice(0,70).map(x=>`
+<div class="item">
+<div>
+<b>${x.e.name}</b>
+<small>${x.e.group} • ${x.e.met} MET</small>
+</div>
+<button class="secondary" data-browse-ex="${x.i}">Log</button>
+</div>
+`).join('') || '<p class="note">No exercises found.</p>';
+
+document.querySelectorAll('[data-browse-ex]').forEach(b=>{
+b.onclick = ()=>{
+document.querySelector('[data-tab="gym"]').click();
+selectExercise(+b.dataset.browseEx);
+};
+});
+}
+
+$('exerciseBrowse').oninput = renderExerciseBrowse;
+$('groupFilter').onchange = renderExerciseBrowse;
+
+
+// NAVIGATION
+
+document.querySelectorAll('.tab').forEach(b=>{
+
+b.onclick = ()=>{
+
+document.querySelectorAll('.tab').forEach(x=>{
+x.classList.toggle('active',x===b);
+});
+
+['home','food','gym','history','settings'].forEach(id=>{
+$(id).classList.toggle('hidden',id!==b.dataset.tab);
+});
+
+if(b.dataset.tab==='gym') renderExerciseBrowse();
+
+if(b.dataset.tab==='home') renderHome();
+
+if(b.dataset.tab==='history') renderHistory();
+
+};
+
+});
+
+
+// SETTINGS
+
+$('saveSettings').onclick = ()=>{
+
+db.settings.weight = +$('settingWeight').value || db.settings.weight;
+db.settings.kcal = +$('settingKcal').value || 1900;
+db.settings.protein = +$('settingProtein').value || 109;
+
+save();
+
+alert('Settings saved.');
+};
+
+
+// EXPORT BACKUP
+
+$('export').onclick = ()=>{
+
+let blob = new Blob(
+[JSON.stringify(db,null,2)],
+{type:'application/json'}
+);
+
+let a = document.createElement('a');
+
+a.href = URL.createObjectURL(blob);
+a.download = 'my-fitness-v3-backup.json';
+
+a.click();
+
+URL.revokeObjectURL(a.href);
+
+};
+
+
+// IMPORT BACKUP
+
+$('importBtn').onclick = ()=>$('importFile').click();
+
+$('importFile').onchange = async e=>{
+
+try{
+
+if(!e.target.files || !e.target.files[0]) return;
+
+let x = JSON.parse(await e.target.files[0].text());
+
+if(
+!x ||
+!Array.isArray(x.foods) ||
+!Array.isArray(x.workouts) ||
+!x.settings
+){
+throw Error('Invalid backup');
+}
+
+db = {
+foods:x.foods,
+workouts:x.workouts,
+settings:{
+weight:x.settings.weight ?? 107.1,
+kcal:x.settings.kcal ?? 1900,
+protein:x.settings.protein ?? 109
+}
+};
+
+save();
+
+$('settingWeight').value = db.settings.weight;
+$('settingKcal').value = db.settings.kcal;
+$('sett
