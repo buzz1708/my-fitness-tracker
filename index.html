@@ -78,4 +78,7 @@ $('clearData').onclick=()=>{if(confirm('Delete all food, workout and settings da
 $('settingWeight').value=db.settings.weight;$('settingKcal').value=db.settings.kcal;$('settingProtein').value=db.settings.protein;
 renderLibrary();renderHome();renderHistory();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+</script>
+<script src="./v4.js"></script>
+</body>
+</html>
