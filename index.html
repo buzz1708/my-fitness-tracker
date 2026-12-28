@@ -763,4 +763,55 @@ save();
 
 $('settingWeight').value = db.settings.weight;
 $('settingKcal').value = db.settings.kcal;
-$('sett
+$('settingProtein').value = db.settings.protein;
+
+alert('Backup imported successfully.');
+
+}catch(error){
+
+alert('Invalid backup file.');
+
+}
+
+e.target.value = '';
+};
+
+$('clearData').onclick = ()=>{
+
+if(confirm('Clear all app data? This cannot be undone.')){
+
+localStorage.removeItem(STORAGE_KEY);
+
+db = {
+foods:[],
+workouts:[],
+settings:{weight:107.1,kcal:1900,protein:109}
+};
+
+save();
+
+alert('All app data cleared.');
+}
+
+};
+
+$('settingWeight').value = db.settings.weight;
+$('settingKcal').value = db.settings.kcal;
+$('settingProtein').value = db.settings.protein;
+
+renderLibrary();
+updateDiaryDate();
+renderHistory();
+
+if('serviceWorker' in navigator){
+window.addEventListener('load',()=>{
+navigator.serviceWorker.register('./sw.js').catch(err=>console.error('SW registration failed:',err));
+});
+}
+
+</script>
+
+<script src="v4.js"></script>
+
+</body>
+</html>
